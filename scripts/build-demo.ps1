@@ -47,6 +47,32 @@ if (-not (Test-Path -LiteralPath $ArchivePath)) {
 }
 Assert-ArchiveChecksum
 
+function Assert-NoticeReferences {
+    param([string]$NoticesPath, [string[]]$ArchiveEntries)
+    $text = Get-Content -LiteralPath $NoticesPath -Raw
+    $pattern = '(?<![A-Za-z0-9._:/-])(pgsql/[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*|[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)+\.[A-Za-z0-9]+)'
+    $missing = New-Object System.Collections.Generic.List[string]
+    foreach ($match in [regex]::Matches($text, $pattern)) {
+        $reference = $match.Groups[1].Value.TrimEnd('/')
+        $prefix = $reference
+        if (-not $prefix.StartsWith('pgsql/')) {
+            $prefix = 'pgsql/' + $prefix
+        }
+        $found = $false
+        foreach ($entry in $ArchiveEntries) {
+            if ($entry -eq $prefix -or $entry.StartsWith($prefix + '/', [System.StringComparison]::Ordinal)) {
+                $found = $true
+                break
+            }
+        }
+        if (-not $found) { $missing.Add($reference) }
+    }
+    if ($missing.Count -gt 0) {
+        throw "THIRD-PARTY-NOTICES.txt references paths missing from postgres.zip: $($missing -join ', ')"
+    }
+    Write-Output 'THIRD-PARTY-NOTICES.txt references resolve inside postgres.zip'
+}
+
 foreach ($command in 'go') {
     if (-not (Get-Command $command -ErrorAction SilentlyContinue)) {
         throw "$command was not found on PATH; building the demo zip needs the Go toolchain"
@@ -125,6 +151,7 @@ function New-PostgresSubsetArchive {
     if ($innerNames -match '^pgsql/(pgAdmin 4|StackBuilder|symbols|include|doc)/') {
         throw 'trimmed postgres.zip still contains a dropped component'
     }
+    Assert-NoticeReferences -NoticesPath (Join-Path $StagingDir 'THIRD-PARTY-NOTICES.txt') -ArchiveEntries $innerNames
     Write-Output "trimmed postgres.zip: $((Get-Item -LiteralPath $Destination).Length) bytes, $($innerNames.Count) entries"
 }
 
