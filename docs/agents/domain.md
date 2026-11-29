@@ -18,9 +18,10 @@ This repo is **single-context**:
 /
 ├── GLOSSARY.md
 ├── README.md
-├── docs/adr/          ← ADRs 0001–0025, the spec of the runtime
-├── cmd/               ← the platform and policy binaries
-└── internal/          ← ledger, model gateway, tools, policy client
+├── docs/adr/          ← ADRs 0001–0027, the spec of the runtime
+├── cmd/               ← the platform binary (serve, keygen, seed, demo) and policy-example
+└── internal/          ← ledger, model gateway, tools, policy client, HTTP API,
+                         embedded console, demo supervisor, seed
 ```
 
 The implementation lives in `cmd/` and `internal/`. The ADRs remain the spec, so they carry
