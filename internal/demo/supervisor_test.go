@@ -428,8 +428,8 @@ func TestPrepareRefusesToWriteInsideTheRepository(t *testing.T) {
 func TestPrepareExtractsThePostgresArchive(t *testing.T) {
 	archive := filepath.Join(t.TempDir(), "postgres.zip")
 	writeZip(t, archive, map[string]string{
-		"postgres/bin/initdb.exe":   "initdb",
-		"postgres/bin/postgres.exe": "postgres",
+		"postgres/bin/" + binaryName("initdb"):   "initdb",
+		"postgres/bin/" + binaryName("postgres"): "postgres",
 	})
 	dataDir := t.TempDir()
 	supervisor, err := New(Options{
