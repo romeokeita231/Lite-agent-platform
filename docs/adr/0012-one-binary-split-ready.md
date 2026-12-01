@@ -2,7 +2,7 @@
 
 Status: accepted
 
-原计划按模块拆成多个服务。改为交付 `platform` 一个二进制，内部四个包（runtime / model gateway / tool gateway / observability）只通过接口互相调用；另有 `policy-example` 与 PostgreSQL 两个容器。拆成四个进程的一次性成本估 20–30 小时，之后每个功能多一成多的摩擦，换来的是"服务间隔离"这句话——而这句话在面试里经不起一句"这两个为什么该拆"。
+原计划按模块拆成多个服务。改为交付 `platform` 一个二进制，内部四个包（runtime / model gateway / tool gateway / observability）只通过接口互相调用；另有 `policy-example` 与 PostgreSQL 两个容器。拆成四个进程的一次性成本估 20–30 小时，之后每个功能多一成多的摩擦，换来的是"服务间隔离"这句话——而这句话经不起一句"这两个为什么该拆"。
 
 ## 隔离不是进程数量问题
 

@@ -22,9 +22,14 @@ See `docs/agents/domain.md`.
 ## Status
 
 Implementation complete and runnable: the platform, example Policy and local demo stack
-live in this repo. The 25 ADRs under `docs/adr/` remain the spec and `README.md` is the
+live in this repo. The 27 ADRs under `docs/adr/` remain the spec and `README.md` is the
 entry point. Read the ADR covering the area before proposing a change to it, and say which
 ADR a change contradicts.
+
+## Branching
+
+Feature work branches from `spec/platform-v1`, the integration branch. Local `main` is stale
+and must not be used as a base.
 
 ## Language
 
@@ -34,11 +39,13 @@ identifiers, test names and commit messages are English.
 ## Local environment (Windows)
 
 - Go 1.26 toolchain. Docker for Postgres.
-- This repo sits inside `project-for-jobs/`, which is **not** a git repo and holds a second,
-  unrelated project. Never `git add` anything from the parent directory.
+- This clone's parent directory is **not** a git repo. Never `git add` anything outside this
+  directory.
 - `origin` is `github.com/romeokeita231/Lite-agent-platform`. A global
   `url.https://gh-proxy.com/…insteadOf` rewrite routes HTTPS git traffic through the proxy;
   `gh` talks to `api.github.com` directly.
+- Push over `ssh://git@ssh.github.com:443/romeokeita231/Lite-agent-platform.git`. The HTTPS
+  remote goes through the proxy, which grants no write access.
 - Because the remote host is the proxy, `gh` cannot infer the repo inside this clone and
   fails with *none of the git remotes … point to a known GitHub host*. Set
   `GH_REPO=romeokeita231/Lite-agent-platform` or pass `-R romeokeita231/Lite-agent-platform`
